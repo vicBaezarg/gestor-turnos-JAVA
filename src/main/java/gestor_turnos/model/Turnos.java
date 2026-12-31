@@ -2,6 +2,7 @@ package gestor_turnos.model;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "turnos")
@@ -10,9 +11,13 @@ public class Turnos {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull(message = "La fecha y hora de inicio es obligatoria")
+    @Future(message = "La fecha y hora de inicio debe ser futura")
     @Column(nullable = false)
     private LocalDateTime fechaHoraInicio;
 
+    @NotNull(message = "La fecha y hora de fin es obligatoria")
+    @Future(message = "La fecha y hora de fin debe ser futura")
     @Column(nullable = false)
     private LocalDateTime fechaHoraFin;
 

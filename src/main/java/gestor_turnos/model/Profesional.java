@@ -1,21 +1,28 @@
 package gestor_turnos.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table (name = "profesionales")
 public class Profesional {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;                                            @Column (nullable = false)
+    private Long id;                                            
+    
+    @NotBlank(message = "El nombre es obligatorio")
+    @Column (nullable = false)
     private String nombre;
 
+    @NotBlank(message = "El apellido es obligatorio")
     @Column (nullable = false)
     private String apellido;
 
+    @NotBlank(message = "La especialidad es obligatoria")
     @Column (nullable = false)
     private String especialidad;
 
+    @NotBlank(message = "La matrícula es obligatoria")
     @Column (nullable = false, unique = true)
     private String matricula;
 

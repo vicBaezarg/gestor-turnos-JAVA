@@ -5,6 +5,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import gestor_turnos.model.Profesional;
 import gestor_turnos.service.ProfesionalService;
+import jakarta.validation.Valid;
 
 import java.util.List;
 import java.util.Optional;
@@ -37,7 +38,7 @@ public class ProfesionalController {
     }
 
     @PostMapping
-    public Profesional crearProfesional(@RequestBody Profesional profesional) {
+    public Profesional crearProfesional(@Valid @RequestBody Profesional profesional) {
         return profesionalService.guardar(profesional);
     }
 

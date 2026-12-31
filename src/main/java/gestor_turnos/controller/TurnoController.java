@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 import gestor_turnos.model.EstadoTurno;
 import gestor_turnos.model.Turnos;
 import gestor_turnos.service.TurnoService;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/api/turnos")
@@ -36,7 +37,7 @@ public class TurnoController {
     }
 
     @PostMapping
-    public Turnos crearTurno(@RequestBody Turnos turno) {
+    public Turnos crearTurno(@Valid @RequestBody Turnos turno) {
         return turnoService.guardar(turno);
     }
 

@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-
+import jakarta.validation.Valid;
 
 
 @RestController
@@ -34,7 +34,7 @@ public class PacienteController {
     }
 
     @PostMapping
-    public Paciente crearPaciente(@RequestBody Paciente paciente) {
+    public Paciente crearPaciente(@Valid @RequestBody Paciente paciente) {
         return pacienteService.guardar(paciente);
     }
     

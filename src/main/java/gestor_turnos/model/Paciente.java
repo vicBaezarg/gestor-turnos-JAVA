@@ -1,5 +1,6 @@
 package gestor_turnos.model;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
 
 @Entity
 @Table(name = "pacientes")
@@ -8,12 +9,15 @@ public class Paciente {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank(message = "El nombre es obligatorio")
     @Column(nullable = false)
     private String nombre;
 
+    @NotBlank(message = "El apellido es obligatorio")
     @Column(nullable = false)
     private String apellido;
 
+    @NotBlank(message = "El DNI es obligatorio")
     @Column(nullable = false, unique = true)
     private String dni;
 
@@ -63,5 +67,13 @@ public class Paciente {
 
     public void setDni(String dni) {
         this.dni = dni;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 }
